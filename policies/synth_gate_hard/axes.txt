@@ -1,2 +1,3 @@
 分叉维：综合锁存一票否决
 不变项：有效窗内坐标零基；消隐区不得谎称有效像素；合取仍要仿真过且综合无锁存
+落面：spill_guard 的 frame_kill 只用 posedge DFF，无 $_DLATCH；latch_audit 监视 sync_overlap，检出痕迹即 run_synth 判灭

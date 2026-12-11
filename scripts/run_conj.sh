@@ -9,6 +9,7 @@ sh scripts/run_sim.sh
 sh scripts/run_mid.sh
 sh scripts/run_porch.sh
 sh scripts/run_synth.sh
+sh scripts/run_spill.sh
 sh scripts/run_dual.sh
 sh scripts/run_batch.sh
 python3 -c "from harness import suite; raise SystemExit(0 if suite.run_suite()['ok'] else 1)"
@@ -18,6 +19,7 @@ grep -q "XY_PASS" "$OUT/xy.log"
 grep -q "MID_PASS" "$OUT/mid.log"
 grep -q "PORCH_PASS" "$OUT/porch.log"
 grep -q "SYNTH_PASS" "$OUT/synth.log"
+grep -q "SPILL_SUITE_PASS" "$OUT/spill.log"
 grep -q "DUAL_PASS" "$OUT/dual.log"
 grep -q "BATCH_PASS" "$OUT/batch.log"
 

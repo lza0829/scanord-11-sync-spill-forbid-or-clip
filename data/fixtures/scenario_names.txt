@@ -20,3 +20,5 @@ coord_zero_blank
 frame_end_stamp
 slot_a_baseline
 slot_b_neighbor
+spill_shallow
+spill_deep

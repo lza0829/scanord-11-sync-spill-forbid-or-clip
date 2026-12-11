@@ -21,6 +21,7 @@ const NAV = [
   ["/window", "有效窗格"],
   ["/coords", "坐标校尺"],
   ["/synth", "综合净室"],
+  ["/spill", "同步顶窗"],
   ["/dual", "双册对读"],
   ["/neighbor", "邻签禁串"],
   ["/suite", "通关总页"],
@@ -155,6 +156,44 @@ function Shell({ children }) {
   );
 }
 
+function SpillPage() {
+  const { data, err, busy, load } = useUi("/api/spill");
+  const [switching, setSwitching] = useState("");
+  const switchMode = useCallback(
+    async (mode) => {
+      setSwitching(mode);
+      try {
+        await api(`/api/spill/${mode}`, { method: "POST", body: "{}" });
+        // 切换后重拉本页；其余页在下次打开时按同一落盘口径取数。
+        await load();
+        window.dispatchEvent(new Event("spill-mode-changed"));
+      } finally {
+        setSwitching("");
+      }
+    },
+    [load]
+  );
+  return (
+    <Panel
+      title="同步顶窗"
+      data={data}
+      err={err}
+      busy={busy || Boolean(switching)}
+      onRefresh={load}
+      extra={
+        <>
+          <button type="button" disabled={busy || Boolean(switching)} onClick={() => switchMode("clip")}>
+            {switching === "clip" ? "切换中…" : "口径：侵占段踢出"}
+          </button>
+          <button type="button" disabled={busy || Boolean(switching)} onClick={() => switchMode("forbid")}>
+            {switching === "forbid" ? "切换中…" : "口径：整份拒收"}
+          </button>
+        </>
+      }
+    />
+  );
+}
+
 export default function App() {
   return (
     <Shell>
@@ -167,6 +206,7 @@ export default function App() {
         <Route path="/window" element={<Page title="有效窗格" path="/api/window" />} />
         <Route path="/coords" element={<Page title="坐标校尺" path="/api/coords" />} />
         <Route path="/synth" element={<Page title="综合净室" path="/api/synth" method="POST" runLabel="跑综合" />} />
+        <Route path="/spill" element={<SpillPage />} />
         <Route path="/dual" element={<Page title="双册对读" path="/api/dual" />} />
         <Route path="/neighbor" element={<Page title="邻签禁串" path="/api/neighbor" method="POST" runLabel="跑邻签" />} />
         <Route path="/suite" element={<Page title="通关总页" path="/api/suite" method="POST" runLabel="跑通关" />} />

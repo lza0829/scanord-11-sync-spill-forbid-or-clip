@@ -97,6 +97,21 @@ def api_dual():
     return ui_only(dual_slot.dual_view())
 
 
+@app.get("/api/spill")
+def api_spill():
+    return ui_only(suite.spill_view())
+
+
+@app.post("/api/spill/clip")
+def api_spill_clip():
+    return ui_only(suite.switch_spill_mode("clip"))
+
+
+@app.post("/api/spill/forbid")
+def api_spill_forbid():
+    return ui_only(suite.switch_spill_mode("forbid"))
+
+
 @app.post("/api/neighbor")
 def api_neighbor():
     return ui_only(suite.run_neighbor())
